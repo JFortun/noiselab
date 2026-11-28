@@ -8,6 +8,7 @@
 - [Contributing](#contributing)
 - [Changelog](#changelog)
 - [Security](#security)
+- [Accessibility](#accessibility)
 - [License](#license)
 
 ## About
@@ -35,6 +36,10 @@ Notable changes are documented in [CHANGELOG.md](CHANGELOG.md).
 ## Security
 
 If you believe you have found a security vulnerability, follow the instructions in the [security policy](SECURITY.md).
+
+## Accessibility
+
+Accessibility goals and the process for reporting a barrier are described in the [accessibility page](ACCESSIBILITY.md).
 
 ## License
 
