@@ -7,6 +7,7 @@
 - [Code of conduct](#code-of-conduct)
 - [Contributing](#contributing)
 - [Changelog](#changelog)
+- [Support](#support)
 - [Security](#security)
 - [Accessibility](#accessibility)
 - [License](#license)
@@ -32,6 +33,10 @@ To start contributing to the project, read the [contributing guidelines](CONTRIB
 ## Changelog
 
 Notable changes are documented in [CHANGELOG.md](CHANGELOG.md).
+
+## Support
+
+Ways to get help with the project are listed in the [support resources](SUPPORT.md).
 
 ## Security
 

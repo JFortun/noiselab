@@ -32,8 +32,7 @@ Help us keep this project open and inclusive. Please read and follow our [code o
 
 ## Support
 
-Do not open issues for general support questions, as we want to reserve the issue tracker for bug reports and feature requests.
-Instead, use the project's support channel for support-related questions.
+Do not open issues for general support questions, as we want to reserve the issue tracker for bug reports and feature requests. Instead, read the [support resources](SUPPORT.md) to see where support-related questions belong.
 
 ## Security
 
