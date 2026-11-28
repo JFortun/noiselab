@@ -4,7 +4,7 @@
 
 Please do not report security vulnerabilities in public issues.
 
-Report privately to: [josemanuelfortunromero@gmail.com](mailto:josemanuelfortunromero@gmail.com)
+Report through GitHub's private vulnerability reporting form, linked from the [security advisories page](https://github.com/JFortun/noiselab/security/advisories), or privately to: [josemanuelfortunromero@gmail.com](mailto:josemanuelfortunromero@gmail.com)
 
 To help us triage quickly, include:
 
