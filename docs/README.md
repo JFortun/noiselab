@@ -38,4 +38,4 @@ If you believe you have found a security vulnerability, follow the instructions 
 
 ## License
 
-This project is licensed under the terms of [LICENSE.md](LICENSE.md).
+This project is licensed under the terms of [LICENSE.md](../LICENSE.md).
