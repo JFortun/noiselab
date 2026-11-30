@@ -1,0 +1,7 @@
+# config.toml file reference at https://doc.rust-lang.org/cargo/reference/config.html
+
+[target.'cfg(target_os = "linux")'] # https://doc.rust-lang.org/cargo/reference/config.html#targetcfgrustflags
+rustflags = [
+    "-C",
+    "link-arg=-fuse-ld=mold",
+] # https://doc.rust-lang.org/cargo/reference/config.html#buildrustflags

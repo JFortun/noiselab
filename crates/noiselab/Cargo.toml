@@ -1,0 +1,33 @@
+# Cargo.toml file reference at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[package] # https://doc.rust-lang.org/cargo/reference/manifest.html#the-package-section
+name = "noiselab" # https://doc.rust-lang.org/cargo/reference/manifest.html#the-name-field
+version = "0.1.0" # https://doc.rust-lang.org/cargo/reference/manifest.html#the-version-field
+edition.workspace = true # https://doc.rust-lang.org/cargo/reference/manifest.html#the-edition-field
+rust-version.workspace = true # https://doc.rust-lang.org/cargo/reference/manifest.html#the-rust-version-field
+description.workspace = true # https://doc.rust-lang.org/cargo/reference/manifest.html#the-description-field
+readme.workspace = true # https://doc.rust-lang.org/cargo/reference/manifest.html#the-readme-field
+repository.workspace = true # https://doc.rust-lang.org/cargo/reference/manifest.html#the-repository-field
+license.workspace = true # https://doc.rust-lang.org/cargo/reference/manifest.html#the-license-and-license-file-fields
+keywords.workspace = true # https://doc.rust-lang.org/cargo/reference/manifest.html#the-keywords-field
+categories.workspace = true # https://doc.rust-lang.org/cargo/reference/manifest.html#the-categories-field
+
+[lib] # https://doc.rust-lang.org/cargo/reference/cargo-targets.html#library
+bench = false # https://doc.rust-lang.org/cargo/reference/cargo-targets.html#the-bench-field
+
+[[bin]] # https://doc.rust-lang.org/cargo/reference/cargo-targets.html#binaries
+name = "noiselab" # https://doc.rust-lang.org/cargo/reference/cargo-targets.html#the-name-field
+path = "src/main.rs" # https://doc.rust-lang.org/cargo/reference/cargo-targets.html#the-path-field
+bench = false # https://doc.rust-lang.org/cargo/reference/cargo-targets.html#the-bench-field
+
+[dependencies] # https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html
+
+[dev-dependencies] # https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#development-dependencies
+criterion = "0.8.2" # https://docs.rs/criterion/latest/criterion/
+
+[lints] # https://doc.rust-lang.org/cargo/reference/manifest.html#the-lints-section
+workspace = true # https://doc.rust-lang.org/cargo/reference/workspaces.html#the-lints-table
+
+[[bench]] # https://doc.rust-lang.org/cargo/reference/cargo-targets.html#benchmarks
+name = "benchmark" # https://doc.rust-lang.org/cargo/reference/cargo-targets.html#the-name-field
+harness = false # https://doc.rust-lang.org/cargo/reference/cargo-targets.html#the-harness-field

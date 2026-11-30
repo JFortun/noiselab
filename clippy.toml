@@ -1,0 +1,8 @@
+# clippy.toml file reference at https://doc.rust-lang.org/clippy/lint_configuration.html
+
+warn-on-all-wildcard-imports = true # https://doc.rust-lang.org/clippy/lint_configuration.html#warn-on-all-wildcard-imports
+check-private-items = true # https://doc.rust-lang.org/clippy/lint_configuration.html#check-private-items
+avoid-breaking-exported-api = false # https://doc.rust-lang.org/clippy/lint_configuration.html#avoid-breaking-exported-api
+allow-expect-in-tests = true # https://doc.rust-lang.org/clippy/lint_configuration.html#allow-expect-in-tests
+allow-unwrap-in-tests = true # https://doc.rust-lang.org/clippy/lint_configuration.html#allow-unwrap-in-tests
+allow-panic-in-tests = true # https://doc.rust-lang.org/clippy/lint_configuration.html#allow-panic-in-tests
