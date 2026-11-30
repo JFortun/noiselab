@@ -1,0 +1,44 @@
+# Cargo.toml file reference at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[workspace] # https://doc.rust-lang.org/cargo/reference/workspaces.html
+resolver = "3" # https://doc.rust-lang.org/cargo/reference/resolver.html#resolver-versions
+members = [
+    "crates/noiselab",
+] # https://doc.rust-lang.org/cargo/reference/workspaces.html#the-members-and-exclude-fields
+
+[workspace.package] # https://doc.rust-lang.org/cargo/reference/workspaces.html#the-package-table
+edition = "2024" # https://doc.rust-lang.org/cargo/reference/manifest.html#the-edition-field
+rust-version = "1.100.1" # https://doc.rust-lang.org/cargo/reference/manifest.html#the-rust-version-field
+description = "Source code for the noiselab workspace" # https://doc.rust-lang.org/cargo/reference/manifest.html#the-description-field
+license = "GPL-3.0-only" # https://doc.rust-lang.org/cargo/reference/manifest.html#the-license-and-license-file-fields
+repository = "https://github.com/JFortun/noiselab" # https://doc.rust-lang.org/cargo/reference/manifest.html#the-repository-field
+readme = "docs/README.md" # https://doc.rust-lang.org/cargo/reference/manifest.html#the-readme-field
+keywords = [
+    "noiselab",
+] # https://doc.rust-lang.org/cargo/reference/manifest.html#the-keywords-field
+categories = [
+    "noiselab",
+] # https://doc.rust-lang.org/cargo/reference/manifest.html#the-categories-field
+
+[workspace.lints.rust] # https://doc.rust-lang.org/cargo/reference/manifest.html#the-lints-section
+unsafe_code = "forbid" # https://doc.rust-lang.org/cargo/reference/manifest.html#the-lints-section
+
+[workspace.lints.clippy] # https://doc.rust-lang.org/cargo/reference/workspaces.html#the-lints-table
+correctness = { level = "deny", priority = -1 } # https://doc.rust-lang.org/clippy/lints.html#correctness
+suspicious = { level = "deny", priority = -1 } # https://doc.rust-lang.org/clippy/lints.html#suspicious
+blanket_clippy_restriction_lints = "allow" # https://rust-lang.github.io/rust-clippy/stable/index.html?search=blanket_clippy_restriction_lints
+complexity = { level = "deny", priority = -1 } # https://doc.rust-lang.org/clippy/lints.html#complexity
+perf = { level = "deny", priority = -1 } # https://doc.rust-lang.org/clippy/lints.html#perf
+style = { level = "deny", priority = -1 } # https://doc.rust-lang.org/clippy/lints.html#style
+pedantic = { level = "deny", priority = -1 } # https://doc.rust-lang.org/clippy/lints.html#pedantic
+restriction = { level = "deny", priority = -1 } # https://doc.rust-lang.org/clippy/lints.html#restriction
+allow_attributes = "allow" # https://rust-lang.github.io/rust-clippy/stable/index.html#allow_attributes
+missing_inline_in_public_items = "allow" # https://rust-lang.github.io/rust-clippy/stable/index.html#missing_inline_in_public_items
+exhaustive_enums = "allow" # https://rust-lang.github.io/rust-clippy/stable/index.html#exhaustive_enums
+implicit_return = "allow" # https://rust-lang.github.io/rust-clippy/stable/index.html#implicit_return
+question_mark_used = "allow" # https://rust-lang.github.io/rust-clippy/stable/index.html#question_mark_used
+shadow_reuse = "allow" # https://rust-lang.github.io/rust-clippy/stable/index.html#shadow_reuse
+single_call_fn = "allow" # https://rust-lang.github.io/rust-clippy/stable/index.html#single_call_fn
+cargo = { level = "deny", priority = -1 } # https://doc.rust-lang.org/clippy/lints.html#cargo
+multiple_crate_versions = "allow" # https://rust-lang.github.io/rust-clippy/stable/index.html?search=multiple_crate_versions
+nursery = { level = "deny", priority = -1 } # https://doc.rust-lang.org/clippy/lints.html#nursery

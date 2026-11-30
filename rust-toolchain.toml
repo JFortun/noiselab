@@ -1,0 +1,15 @@
+# rust-toolchain.toml file reference at https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file
+
+[toolchain] # https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file
+channel = "1.100.1" # https://rust-lang.github.io/rustup/overrides.html#channel
+profile = "minimal" # https://rust-lang.github.io/rustup/overrides.html#profile
+components = [
+    "rustfmt",
+    "clippy",
+] # https://rust-lang.github.io/rustup/overrides.html#components
+targets = [
+    "wasm32-unknown-unknown",
+    "aarch64-apple-darwin",
+    "x86_64-pc-windows-msvc",
+    "x86_64-unknown-linux-gnu",
+] # https://rust-lang.github.io/rustup/overrides.html#targets
