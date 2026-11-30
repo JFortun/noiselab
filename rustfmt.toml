@@ -1,0 +1,4 @@
+# rustfmt.toml file reference at https://rust-lang.github.io/rustfmt/
+
+edition = "2024" # https://rust-lang.github.io/rustfmt/?version=main&search=#edition
+newline_style = "Unix" # https://rust-lang.github.io/rustfmt/?version=main&search=#newline_style
