@@ -21,6 +21,31 @@ path = "src/main.rs" # https://doc.rust-lang.org/cargo/reference/cargo-targets.h
 bench = false # https://doc.rust-lang.org/cargo/reference/cargo-targets.html#the-bench-field
 
 [dependencies] # https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html
+bevy = { version = "0.20.1", default-features = false, features = [
+    "ui_bevy_render",
+    "bevy_winit",
+    "bevy_log",
+    "default_font",
+    "std",
+    "async_executor",
+    "bevy_state",
+    "reflect_auto_register",
+    "wayland",
+] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies] # https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#platform-specific-dependencies
+bevy = { version = "0.20.1", default-features = false, features = [
+    "ui_bevy_render",
+    "bevy_winit",
+    "bevy_log",
+    "default_font",
+    "std",
+    "async_executor",
+    "bevy_state",
+    "reflect_auto_register",
+    "web",
+    "webgpu",
+] }
 
 [dev-dependencies] # https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#development-dependencies
 criterion = "0.8.2" # https://docs.rs/criterion/latest/criterion/

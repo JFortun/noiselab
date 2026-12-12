@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="data:," />
+        <title>noiselab</title>
+        <style>
+            html,
+            body {
+                margin: 0;
+                height: 100%;
+                background: #191920;
+            }
+            #bevy {
+                display: block;
+                width: 100%;
+                height: 100%;
+                min-width: 180px;
+                min-height: 120px;
+            }
+        </style>
+    </head>
+    <body>
+        <canvas id="bevy"></canvas>
+        <script type="module">
+            import init from "./pkg/noiselab.js";
+            init().catch((error) => {
+                if (
+                    !error.message.startsWith(
+                        "Using exceptions for control flow, don't mind me. This isn't actually an error!",
+                    )
+                ) {
+                    throw error;
+                }
+            });
+        </script>
+    </body>
+</html>
