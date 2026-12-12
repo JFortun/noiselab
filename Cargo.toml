@@ -42,3 +42,10 @@ single_call_fn = "allow" # https://rust-lang.github.io/rust-clippy/stable/index.
 cargo = { level = "deny", priority = -1 } # https://doc.rust-lang.org/clippy/lints.html#cargo
 multiple_crate_versions = "allow" # https://rust-lang.github.io/rust-clippy/stable/index.html?search=multiple_crate_versions
 nursery = { level = "deny", priority = -1 } # https://doc.rust-lang.org/clippy/lints.html#nursery
+
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = "debuginfo"

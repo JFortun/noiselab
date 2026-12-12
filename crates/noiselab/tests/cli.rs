@@ -1,23 +1,47 @@
+use core::time::Duration;
 use std::process::Command;
+use std::thread;
+use std::time::Instant;
 
-/// Runs the `noiselab` binary and checks that it prints the default greeting.
+/// Spawns the binary and asserts it is still running after a grace period
+/// (the window loop never exits on its own, so an early exit means a crash).
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    /// Runs the binary and asserts on its output.
-    ///
+    const STARTUP_GRACE: Duration = Duration::from_secs(5);
+
     /// # Panics
     ///
-    /// Panics if the binary cannot be spawned, if it exits unsuccessfully, if stdout is not exactly `"Hello, world!\n"`, or if stderr is not empty.
+    /// Panics if the binary cannot be spawned, exited during startup, or could
+    /// not be terminated afterwards.
     #[test]
-    fn noiselab_prints_hello_world() {
-        let output = Command::new(env!("CARGO_BIN_EXE_noiselab"))
-            .output()
-            .unwrap_or_else(|error| panic!("failed to run noiselab binary: {error}"));
+    fn noiselab_starts_window_loop() {
+        let mut child = Command::new(env!("CARGO_BIN_EXE_noiselab"))
+            .spawn()
+            .unwrap_or_else(|error| panic!("failed to spawn noiselab binary: {error}"));
 
-        assert!(output.status.success());
-        assert_eq!(output.stdout, b"Hello, world!\n");
-        assert_eq!(output.stderr, b"");
+        let deadline = Instant::now() + STARTUP_GRACE;
+        loop {
+            match child.try_wait() {
+                Ok(Some(status)) => panic!(
+                    "noiselab exited during startup with status {status} (expected to keep running)"
+                ),
+                Ok(None) => {
+                    if Instant::now() >= deadline {
+                        break;
+                    }
+                    thread::sleep(Duration::from_millis(100));
+                }
+                Err(error) => panic!("failed to query noiselab status: {error}"),
+            }
+        }
+
+        child
+            .kill()
+            .unwrap_or_else(|error| panic!("failed to terminate noiselab binary: {error}"));
+        child
+            .wait()
+            .unwrap_or_else(|error| panic!("failed to reap noiselab binary: {error}"));
     }
 }
