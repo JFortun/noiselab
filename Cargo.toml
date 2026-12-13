@@ -7,6 +7,7 @@ members = [
 ] # https://doc.rust-lang.org/cargo/reference/workspaces.html#the-members-and-exclude-fields
 
 [workspace.package] # https://doc.rust-lang.org/cargo/reference/workspaces.html#the-package-table
+version = "0.0.0" # https://doc.rust-lang.org/cargo/reference/manifest.html#the-version-field
 edition = "2024" # https://doc.rust-lang.org/cargo/reference/manifest.html#the-edition-field
 rust-version = "1.100.1" # https://doc.rust-lang.org/cargo/reference/manifest.html#the-rust-version-field
 description = "Source code for the noiselab workspace" # https://doc.rust-lang.org/cargo/reference/manifest.html#the-description-field
@@ -42,6 +43,9 @@ single_call_fn = "allow" # https://rust-lang.github.io/rust-clippy/stable/index.
 cargo = { level = "deny", priority = -1 } # https://doc.rust-lang.org/clippy/lints.html#cargo
 multiple_crate_versions = "allow" # https://rust-lang.github.io/rust-clippy/stable/index.html?search=multiple_crate_versions
 nursery = { level = "deny", priority = -1 } # https://doc.rust-lang.org/clippy/lints.html#nursery
+
+[profile.release]
+strip = "debuginfo" # https://doc.rust-lang.org/cargo/reference/profiles.html#strip
 
 [profile.wasm-release]
 inherits = "release"

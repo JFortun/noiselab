@@ -2,7 +2,7 @@
 
 [package] # https://doc.rust-lang.org/cargo/reference/manifest.html#the-package-section
 name = "noiselab" # https://doc.rust-lang.org/cargo/reference/manifest.html#the-name-field
-version = "0.1.0" # https://doc.rust-lang.org/cargo/reference/manifest.html#the-version-field
+version.workspace = true # https://doc.rust-lang.org/cargo/reference/manifest.html#the-version-field
 edition.workspace = true # https://doc.rust-lang.org/cargo/reference/manifest.html#the-edition-field
 rust-version.workspace = true # https://doc.rust-lang.org/cargo/reference/manifest.html#the-rust-version-field
 description.workspace = true # https://doc.rust-lang.org/cargo/reference/manifest.html#the-description-field
