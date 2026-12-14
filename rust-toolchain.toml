@@ -1,7 +1,7 @@
 # rust-toolchain.toml file reference at https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file
 
 [toolchain] # https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file
-channel = "1.100.1" # https://rust-lang.github.io/rustup/overrides.html#channel
+channel = "stable" # https://rust-lang.github.io/rustup/overrides.html#channel
 profile = "minimal" # https://rust-lang.github.io/rustup/overrides.html#profile
 components = [
     "rustfmt",

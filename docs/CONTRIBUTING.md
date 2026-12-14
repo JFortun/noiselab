@@ -42,6 +42,10 @@ If you believe you have found a security vulnerability in this repository, we en
 
 We manage versioning using Git [tags](https://git-scm.com/docs/git-tag). The version number must comply with the [Semantic Versioning](https://semver.org/spec/v2.0.0.html) specification.
 
+### Cutting a release
+
+Releases are cut by hand from the GitHub Actions tab, never by editing the version manually. Open the [Release workflow](../../actions/workflows/release.yml), choose **Run workflow**, pick a bump type from the dropdown, and run it against `main`. The default, `auto`, derives the bump from the commit types since the last tag: `fix` bumps the patch, `feat` bumps the minor, and a breaking change bumps the major. Choose `major`, `minor`, or `patch` to force that increment instead, which is how you release when the commits alone would not bump the version.
+
 ## Git branching strategy
 
 We use git-flow, which is a branch-based workflow. You can read details about the motivation, principles, and how to use it in the [blog post from the original creator](https://nvie.com/posts/a-successful-git-branching-model/).

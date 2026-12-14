@@ -1,0 +1,135 @@
+# workflow file reference at https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
+
+name: Release
+
+on:
+    workflow_dispatch:
+        inputs:
+            release_type:
+                description: Version bump type
+                type: choice
+                required: true
+                default: auto
+                options:
+                    - auto
+                    - major
+                    - minor
+                    - patch
+
+permissions:
+    contents: read
+
+concurrency:
+    group: release
+    cancel-in-progress: false
+
+jobs:
+    prepare:
+        name: Bump version and draft the release
+        runs-on: ubuntu-latest
+        if: github.ref == 'refs/heads/main'
+        permissions:
+            contents: write
+        outputs:
+            version: ${{ steps.release.outputs.version }}
+            tag: ${{ steps.release.outputs.tag }}
+        steps:
+            - name: Check out the repository
+              uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+                  token: ${{ secrets.GITHUB_TOKEN }}
+
+            - name: Set up git-cliff
+              uses: orhun/git-cliff-action@v4
+              with:
+                  config: cliff.toml
+                  args: --version
+
+            - name: Add git-cliff to PATH
+              run: echo "$RUNNER_TEMP/git-cliff/bin" >> "$GITHUB_PATH"
+
+            - name: Cut the release
+              id: release
+              env:
+                  GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+              run: python3 .github/workflows/scripts/release/prepare.py ${{ inputs.release_type }}
+
+    build:
+        name: Build ${{ matrix.target }}
+        needs: prepare
+        if: needs.prepare.outputs.version != ''
+        runs-on: ${{ matrix.os }}
+        permissions:
+            contents: read
+        strategy:
+            fail-fast: true
+            matrix:
+                include:
+                    - os: ubuntu-latest
+                      target: x86_64-unknown-linux-gnu
+                      binary: noiselab
+                      archive: tar.gz
+                    - os: windows-latest
+                      target: x86_64-pc-windows-msvc
+                      binary: noiselab.exe
+                      archive: zip
+                    - os: macos-latest
+                      target: aarch64-apple-darwin
+                      binary: noiselab
+                      archive: tar.gz
+        steps:
+            - name: Check out the repository
+              uses: actions/checkout@v7
+
+            - name: Install the Rust toolchain
+              uses: dtolnay/rust-toolchain@stable
+              with:
+                  toolchain: stable
+                  targets: ${{ matrix.target }}
+
+            - name: Install Linux build dependencies
+              if: runner.os == 'Linux'
+              run: sudo apt-get update && sudo apt-get install -y mold pkg-config libwayland-dev libxkbcommon-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev libasound2-dev
+
+            - name: Cache the build
+              uses: Swatinem/rust-cache@v2
+              with:
+                  key: ${{ matrix.target }}
+
+            - name: Build the release binary
+              run: cargo build --release --target ${{ matrix.target }}
+
+            - name: Package the binary
+              env:
+                  VERSION: ${{ needs.prepare.outputs.version }}
+              run: python3 .github/workflows/scripts/release/package.py ${{ matrix.target }} ${{ matrix.binary }} ${{ matrix.archive }}
+
+            - name: Upload the artifact
+              uses: actions/upload-artifact@v7
+              with:
+                  name: noiselab-${{ needs.prepare.outputs.version }}-${{ matrix.target }}
+                  path: dist/*
+                  if-no-files-found: error
+
+    publish:
+        name: Publish the release
+        needs: [prepare, build]
+        if: needs.prepare.outputs.version != ''
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - name: Check out the repository
+              uses: actions/checkout@v7
+
+            - name: Download the artifacts
+              uses: actions/download-artifact@v8
+              with:
+                  path: dist
+                  merge-multiple: true
+
+            - name: Attach the binaries and publish
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: python3 .github/workflows/scripts/release/publish.py dist ${{ needs.prepare.outputs.tag }}
